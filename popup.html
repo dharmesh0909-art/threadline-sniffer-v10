@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { width: 430px; margin: 0; background: #090d16; color: #f1f5f9; padding: 12px; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .title-wrap { display: flex; align-items: center; gap: 6px; }
+    h2 { margin: 0; font-size: 14px; color: #38bdf8; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 99px; background: #064e3b; color: #6ee7b7; font-weight: 700; }
+    .badge.paused { background: #7f1d1d; color: #fca5a5; }
+    .toolbar { display: flex; gap: 6px; margin-bottom: 8px; }
+    input[type="text"], select {
+      background: #020617; border: 1px solid #334155; color: #f8fafc; padding: 6px 8px; border-radius: 6px; font-size: 11px;
+    }
+    input[type="text"] { flex: 1; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+    .tab {
+      flex: 1; background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 5px; border-radius: 6px; font-size: 11px; cursor: pointer; text-align: center; font-weight: 600;
+    }
+    .tab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .batch { display: flex; gap: 6px; margin-bottom: 8px; }
+    .list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .item { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 8px; }
+    .meta { display: flex; justify-content: space-between; font-size: 10px; color: #34d399; margin-bottom: 3px; font-weight: 700; }
+    .fname { font-size: 11px; color: #f8fafc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+    .url { font-size: 10px; color: #64748b; word-break: break-all; max-height: 26px; overflow: hidden; margin-bottom: 6px; }
+    .btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    button { background: #059669; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
+    button:hover { opacity: 0.9; }
+    button.sec { background: #334155; }
+    button.pro { background: #7c3aed; }
+    button.danger { background: #b91c1c; }
+    .status { font-size: 11px; color: #38bdf8; margin-top: 8px; min-height: 15px; }
+    .empty { font-size: 12px; color: #64748b; text-align: center; padding: 24px 8px; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="title-wrap">
+      <h2>Threadline Sniffer</h2>
+      <span id="stateBadge" class="badge">v10.1 LIVE</span>
+    </div>
+    <div style="display:flex; gap:5px;">
+      <button id="pauseBtn" class="sec">Pause</button>
+      <button id="clearBtn" class="danger">Clear</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search filename or URL..." />
+    <select id="cookieSel" title="Cookies for Local Pro">
+      <option value="none">Public</option>
+      <option value="chrome">Chrome Cookies</option>
+    </select>
+    <select id="sortSel">
+      <option value="time">Newest</option>
+      <option value="size">Largest</option>
+    </select>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-cat="all">All</div>
+    <div class="tab" data-cat="video">Video</div>
+    <div class="tab" data-cat="stream">M3U8/DASH</div>
+    <div class="tab" data-cat="audio">Audio</div>
+  </div>
+  <div class="batch">
+    <button id="dlAllBtn" style="flex:1;">Download All Direct</button>
+    <button id="copyAllBtn" class="sec" style="flex:1;">Copy All URLs</button>
+  </div>
+  <div id="list" class="list"></div>
+  <div id="status" class="status">Ready. Play any video in the active tab to capture.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

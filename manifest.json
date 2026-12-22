@@ -1,0 +1,15 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Threadline Sniffer v10.1 Enterprise (Video & Stream Catcher)",
+  "version": "10.1.0",
+  "description": "Enterprise-grade real-time video/audio stream sniffer with filters, batch download, persistent session storage, and direct local yt-dlp bridge.",
+  "permissions": ["webRequest", "tabs", "downloads", "storage"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:8787/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Threadline Sniffer v10.1"
+  }
+}
