@@ -1,0 +1,22 @@
+﻿name: Build Threadline Sniffer v10
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create Extension ZIP
+        run: zip -r threadline-sniffer-v10.1.zip manifest.json background.js popup.html popup.js
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Threadline-Sniffer-v10-Extension
+          path: threadline-sniffer-v10.1.zip
